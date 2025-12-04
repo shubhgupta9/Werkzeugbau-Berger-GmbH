@@ -29,6 +29,26 @@ export function SpecSheet({ data, productId }) {
         );
     }
 
+    // Helper to categorize specs
+    const getCategory = (id) => {
+        if (id.startsWith('P-00')) return 'Mechanical';
+        if (id.startsWith('P-01') && parseInt(id.split('-')[1]) <= 13) return 'Performance';
+        if (id.startsWith('P-01')) return 'Operational';
+        if (id.startsWith('P-02') && parseInt(id.split('-')[1]) <= 27) return 'Electrical & Env';
+        if (id.startsWith('P-02') || id.startsWith('P-03')) return 'Dimensions';
+        if (id.startsWith('L-')) return 'Lathe Specs';
+        if (id.startsWith('R-')) return 'Robot Specs';
+        return 'General';
+    };
+
+    // Group data
+    const groupedData = data.reduce((acc, item) => {
+        const category = getCategory(item.id);
+        if (!acc[category]) acc[category] = [];
+        acc[category].push(item);
+        return acc;
+    }, {});
+
     return (
         <div className="flex flex-col h-full bg-white overflow-hidden">
             {/* Toolbar */}
@@ -51,41 +71,37 @@ export function SpecSheet({ data, productId }) {
             </div>
 
             {/* Data Grid */}
-            <div className="flex-1 overflow-auto">
-                <table className="w-full text-sm text-left">
-                    <thead className="text-xs text-slate-500 uppercase bg-slate-50 sticky top-0 z-10 border-b-2 border-slate-200">
-                        <tr>
-                            <th className="px-6 py-3 font-semibold border-r border-slate-200">ID</th>
-                            <th className="px-6 py-3 font-semibold border-r border-slate-200">Parameter</th>
-                            <th className="px-6 py-3 font-semibold border-r border-slate-200">Value</th>
-                            <th className="px-6 py-3 font-semibold border-r border-slate-200">Unit</th>
-                            <th className="px-6 py-3 font-semibold">Status</th>
-                        </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-100">
-                        {data.map((row) => (
-                            <tr key={row.id} className="hover:bg-slate-50/50 transition-colors">
-                                <td className="px-6 py-3 font-mono text-slate-500 border-r border-slate-100">{row.id}</td>
-                                <td className="px-6 py-3 font-medium text-slate-900 border-r border-slate-100">{row.parameter}</td>
-                                <td className="px-6 py-3 font-mono text-slate-700 font-semibold border-r border-slate-100">{row.value}</td>
-                                <td className="px-6 py-3 text-slate-500 border-r border-slate-100">{row.unit}</td>
-                                <td className="px-6 py-3">
-                                    <span className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ring-inset ${row.status === 'Normal'
-                                            ? 'bg-emerald-50 text-emerald-700 ring-emerald-600/20'
-                                            : row.status === 'Warning'
-                                                ? 'bg-amber-50 text-amber-700 ring-amber-600/20'
-                                                : 'bg-red-50 text-red-700 ring-red-600/20'
-                                        }`}>
-                                        {row.status}
-                                    </span>
-                                </td>
-                            </tr>
-                        ))}
-                    </tbody>
-                </table>
+            <div className="flex-1 overflow-auto p-4 bg-slate-50/50">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {Object.entries(groupedData).map(([category, items]) => (
+                        <div key={category} className="bg-white rounded-lg border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                            <div className="px-3 py-2 bg-slate-50 border-b border-slate-100 font-semibold text-xs text-slate-700 uppercase tracking-wider">
+                                {category}
+                            </div>
+                            <div className="divide-y divide-slate-50">
+                                {items.map((row) => (
+                                    <div key={row.id} className="px-3 py-2 flex items-center justify-between hover:bg-slate-50 transition-colors">
+                                        <div className="flex flex-col min-w-0">
+                                            <span className="text-xs font-medium text-slate-600 truncate" title={row.parameter}>{row.parameter}</span>
+                                            <span className="text-[10px] text-slate-400 font-mono">{row.id}</span>
+                                        </div>
+                                        <div className="flex items-center gap-2 ml-2">
+                                            <span className="text-xs font-bold text-slate-800">{row.value} <span className="text-slate-400 font-normal">{row.unit}</span></span>
+                                            {row.status !== 'Normal' && (
+                                                <div className={`w-1.5 h-1.5 rounded-full ${row.status === 'Warning' ? 'bg-amber-500' : 'bg-red-500'
+                                                    }`} title={row.status} />
+                                            )}
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    ))}
+                </div>
             </div>
-            <div className="border-t border-slate-200 bg-slate-50 px-4 py-2 text-xs text-slate-500 flex justify-between">
-                <span className="font-medium">Showing {data.length} parameters</span>
+
+            <div className="border-t border-slate-200 bg-white px-4 py-2 text-xs text-slate-500 flex justify-between">
+                <span className="font-medium">Showing {data.length} parameters in {Object.keys(groupedData).length} categories</span>
                 <span className="font-mono">Live Data • Updated 2 min ago</span>
             </div>
         </div>

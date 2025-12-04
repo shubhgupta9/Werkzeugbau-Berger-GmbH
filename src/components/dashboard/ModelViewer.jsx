@@ -1,23 +1,32 @@
-import React, { useRef } from 'react';
-import { Canvas, useFrame, useLoader } from '@react-three/fiber';
-import { OrbitControls, PerspectiveCamera, Environment, ContactShadows, Grid } from '@react-three/drei';
+import React, { useRef, Suspense } from 'react';
+import { Canvas, useFrame } from '@react-three/fiber';
+import { OrbitControls, PerspectiveCamera, Environment, ContactShadows, Grid, useTexture } from '@react-three/drei';
 import { Maximize2, RotateCcw, Layers } from 'lucide-react';
 import { Button } from '../ui/Button';
 import * as THREE from 'three';
 
-// Floating reference image
+// Floating reference image with proper texture loading
 function ReferenceImage() {
-    const texture = useLoader(THREE.TextureLoader, '/werkzeugbegleitbuch.png');
+    const texture = useTexture('/werkzeugbegleitbuch.png');
 
     return (
         <mesh position={[4, 0.5, 0]} rotation={[0, -Math.PI / 4, 0]}>
             <planeGeometry args={[2, 2.8]} />
-            <meshStandardMaterial
+            <meshBasicMaterial
                 map={texture}
                 side={THREE.DoubleSide}
-                transparent={false}
-                roughness={0.8}
+                toneMapped={false}
             />
+        </mesh>
+    );
+}
+
+// Fallback while loading
+function LoadingPlane() {
+    return (
+        <mesh position={[4, 0.5, 0]} rotation={[0, -Math.PI / 4, 0]}>
+            <planeGeometry args={[2, 2.8]} />
+            <meshBasicMaterial color="#e2e8f0" />
         </mesh>
     );
 }
@@ -154,7 +163,9 @@ export function ModelViewer({ product }) {
 
                 <group position={[0, 0, 0]}>
                     <IndustrialTool config={product.modelConfig} />
-                    <ReferenceImage />
+                    <Suspense fallback={<LoadingPlane />}>
+                        <ReferenceImage />
+                    </Suspense>
                     <ContactShadows
                         resolution={1024}
                         scale={10}

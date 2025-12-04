@@ -57,50 +57,59 @@ export function TechnicalDrawing({ product }) {
                             {/* Main Body */}
                             <rect x="50" y="40" width="200" height="80" fill="none" stroke={color || "#475569"} strokeWidth="2.5" />
 
-                            {/* Internal Details */}
+                            {/* Internal Details - Dashed Rectangles */}
                             <rect x="70" y="55" width="60" height="50" fill="none" stroke="#64748b" strokeWidth="1.5" strokeDasharray="4,2" />
                             <rect x="170" y="55" width="60" height="50" fill="none" stroke="#64748b" strokeWidth="1.5" strokeDasharray="4,2" />
 
-                            {/* Mounting Holes */}
+                            {/* Mounting Holes with Crosshairs */}
                             <circle cx="80" cy="80" r="8" fill="none" stroke="#334155" strokeWidth="2" />
                             <circle cx="220" cy="80" r="8" fill="none" stroke="#334155" strokeWidth="2" />
+
+                            {/* Crosshairs Left */}
                             <line x1="72" y1="72" x2="88" y2="88" stroke="#334155" strokeWidth="1" />
                             <line x1="88" y1="72" x2="72" y2="88" stroke="#334155" strokeWidth="1" />
+
+                            {/* Crosshairs Right */}
                             <line x1="212" y1="72" x2="228" y2="88" stroke="#334155" strokeWidth="1" />
                             <line x1="228" y1="72" x2="212" y2="88" stroke="#334155" strokeWidth="1" />
 
-                            {/* Top Features */}
-                            <rect x="130" y="15" width="40" height="25" fill="none" stroke="#1e293b" strokeWidth="2" />
-                            <line x1="130" y1="40" x2="130" y2="40" stroke="#1e293b" strokeWidth="2" />
-
                             {/* Dimension Lines */}
-                            {/* Width dimension */}
-                            <line x1="50" y1="150" x2="250" y2="150" stroke="#64748b" strokeWidth="1" markerEnd="url(#arrowhead)" markerStart="url(#arrowhead)" />
-                            <text x="150" y="168" textAnchor="middle" className="text-xs font-mono fill-slate-600">480</text>
+                            {/* Width dimension (480) */}
+                            <line x1="40" y1="150" x2="260" y2="150" stroke="#64748b" strokeWidth="1.5" markerEnd="url(#arrowhead)" markerStart="url(#arrowhead)" />
+                            <line x1="0" y1="140" x2="0" y2="155" stroke="#64748b" strokeWidth="1" />
+                            <line x1="300" y1="140" x2="300" y2="155" stroke="#64748b" strokeWidth="1" />
+                            <text x="150" y="165" textAnchor="middle" className="text-sm font-sans fill-slate-600 font-medium">480</text>
 
-                            {/* Height dimension */}
-                            <line x1="270" y1="40" x2="270" y2="120" stroke="#64748b" strokeWidth="1" markerEnd="url(#arrowhead)" markerStart="url(#arrowhead)" />
-                            <text x="285" y="85" textAnchor="start" className="text-xs font-mono fill-slate-600">300</text>
+                            {/* Height dimension (300) */}
+                            <line x1="270" y1="40" x2="270" y2="120" stroke="#64748b" strokeWidth="1.5" markerEnd="url(#arrowhead)" markerStart="url(#arrowhead)" />
+                            <line x1="250" y1="40" x2="275" y2="40" stroke="#64748b" strokeWidth="1" />
+                            <line x1="250" y1="120" x2="275" y2="120" stroke="#64748b" strokeWidth="1" />
+                            <text x="285" y="85" textAnchor="start" className="text-sm font-sans fill-slate-600 font-medium">300</text>
 
-                            {/* Detail callout */}
+                            {/* Detail callout - Red dashed circle and box */}
                             <circle cx="80" cy="80" r="25" fill="none" stroke="#ef4444" strokeWidth="1.5" strokeDasharray="3,3" />
-                            <line x1="105" y1="65" x2="140" y2="30" stroke="#ef4444" strokeWidth="1" />
-                            <text x="145" y="30" className="text-[10px] font-bold fill-red-600">DETAIL A</text>
+                            <line x1="100" y1="65" x2="130" y2="35" stroke="#ef4444" strokeWidth="1.5" />
+
+                            {/* Detail Label Box */}
+                            <rect x="130" y="15" width="80" height="25" fill="white" stroke="#1e293b" strokeWidth="1.5" />
+                            <text x="170" y="32" textAnchor="middle" className="text-xs font-bold fill-red-600">DETAIL A</text>
                         </g>
 
-                        {/* Title Block */}
-                        <g transform="translate(400, 320)">
-                            <rect x="0" y="0" width="180" height="70" fill="white" stroke="#1e293b" strokeWidth="1.5" />
-                            <line x1="0" y1="15" x2="180" y2="15" stroke="#1e293b" strokeWidth="1" />
-                            <line x1="0" y1="35" x2="180" y2="35" stroke="#1e293b" strokeWidth="1" />
-                            <line x1="90" y1="35" x2="90" y2="70" stroke="#1e293b" strokeWidth="1" />
+                        {/* Title Block - Bottom Right */}
+                        <g transform="translate(380, 310)">
+                            <rect x="0" y="0" width="200" height="70" fill="white" stroke="#1e293b" strokeWidth="2" />
+                            <line x1="0" y1="18" x2="200" y2="18" stroke="#1e293b" strokeWidth="1" />
+                            <line x1="0" y1="40" x2="200" y2="40" stroke="#1e293b" strokeWidth="1" />
+                            <line x1="100" y1="40" x2="100" y2="70" stroke="#1e293b" strokeWidth="1" />
 
-                            <text x="5" y="11" className="text-[10px] font-bold fill-slate-900">{product.name}</text>
-                            <text x="5" y="28" className="text-[9px] fill-slate-600">PART NO: {product.id}</text>
-                            <text x="5" y="48" className="text-[8px] fill-slate-500">SCALE: 1:50</text>
-                            <text x="5" y="60" className="text-[8px] fill-slate-500">DATE: {product.installDate}</text>
-                            <text x="95" y="48" className="text-[8px] fill-slate-500">MATERIAL: STEEL</text>
-                            <text x="95" y="60" className="text-[8px] fill-slate-500">REV: A</text>
+                            <text x="5" y="13" className="text-[11px] font-bold fill-slate-900">High-Precision CNC Milling Center</text>
+                            <text x="5" y="32" className="text-[10px] fill-slate-700">PART NO: {product.id}</text>
+
+                            <text x="5" y="55" className="text-[9px] fill-slate-500">SCALE: 1:50</text>
+                            <text x="5" y="66" className="text-[9px] fill-slate-500">DATE: 2022-05-15</text>
+
+                            <text x="105" y="55" className="text-[9px] fill-slate-500">MATERIAL: STEEL</text>
+                            <text x="105" y="66" className="text-[9px] fill-slate-500">REV: A</text>
                         </g>
                     </svg>
                 </div>
